@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice & Coin Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎲 Dice & Coin Simulator 🪙</h1>
+            <p>Test your luck!</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dice Section -->
+            <section class="card dice-section">
+                <h2>🎲 Roll the Dice</h2>
+                <p class="subtitle">Roll a standard 6-sided die</p>
+                <div class="result-display">
+                    <div class="dice-result" id="diceResult">?</div>
+                </div>
+                <button class="btn btn-primary" id="rollBtn">Roll Dice</button>
+            </section>
+
+            <!-- Coin Section -->
+            <section class="card coin-section">
+                <h2>🪙 Flip the Coin</h2>
+                <p class="subtitle">Heads or Tails?</p>
+                <div class="result-display">
+                    <div class="coin-result" id="coinResult">?</div>
+                </div>
+                <button class="btn btn-primary" id="flipBtn">Flip Coin</button>
+            </section>
+        </main>
+
+        <!-- Stats Section -->
+        <section class="card stats-section">
+            <h2>📊 Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <p class="stat-label">Dice Rolls</p>
+                    <p class="stat-value" id="diceCount">0</p>
+                </div>
+                <div class="stat-box">
+                    <p class="stat-label">Coin Flips</p>
+                    <p class="stat-value" id="coinCount">0</p>
+                </div>
+                <div class="stat-box">
+                    <p class="stat-label">Heads</p>
+                    <p class="stat-value" id="headsCount">0</p>
+                </div>
+                <div class="stat-box">
+                    <p class="stat-label">Tails</p>
+                    <p class="stat-value" id="tailsCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="card history-section">
+            <h2>📝 Recent Results</h2>
+            <div class="history-list" id="historyList">
+                <p class="empty-message">No results yet. Start rolling or flipping!</p>
+            </div>
+            <button class="btn btn-secondary" id="clearBtn">Clear History</button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ | Dice & Coin Simulator v1.0</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

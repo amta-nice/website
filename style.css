@@ -1,0 +1,418 @@
+/* ========== General Styles ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ========== Header ========== */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    animation: slideDown 0.6s ease-out;
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ========== Cards ========== */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: #667eea;
+}
+
+.subtitle {
+    color: #999;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* ========== Main Content (Dice & Coin) ========== */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.dice-section,
+.coin-section {
+    text-align: center;
+}
+
+.result-display {
+    margin: 30px 0;
+    perspective: 1000px;
+}
+
+.dice-result {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+}
+
+.dice-result.rolling {
+    animation: diceSpin 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.coin-result {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: white;
+    box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+.coin-result.flipping {
+    animation: coinFlip 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* ========== Animations ========== */
+@keyframes diceSpin {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+    }
+    20% {
+        transform: rotateX(360deg) rotateY(180deg) rotateZ(45deg) scale(1.1);
+    }
+    40% {
+        transform: rotateX(720deg) rotateY(360deg) rotateZ(90deg) scale(1.15);
+    }
+    60% {
+        transform: rotateX(1080deg) rotateY(540deg) rotateZ(180deg) scale(1.1);
+    }
+    85% {
+        transform: rotateX(1440deg) rotateY(720deg) rotateZ(270deg) scale(1.05);
+    }
+    100% {
+        transform: rotateX(1440deg) rotateY(720deg) rotateZ(360deg) scale(1);
+    }
+}
+
+@keyframes coinFlip {
+    0% {
+        transform: rotateY(0deg) scale(1);
+    }
+    10% {
+        transform: rotateY(180deg) rotateX(10deg) scale(1.08);
+    }
+    20% {
+        transform: rotateY(360deg) rotateX(0deg) scale(1.12);
+    }
+    30% {
+        transform: rotateY(540deg) rotateX(-10deg) scale(1.15);
+    }
+    40% {
+        transform: rotateY(720deg) rotateX(0deg) scale(1.12);
+    }
+    50% {
+        transform: rotateY(900deg) rotateX(10deg) scale(1.1);
+    }
+    60% {
+        transform: rotateY(1080deg) rotateX(0deg) scale(1.12);
+    }
+    70% {
+        transform: rotateY(1260deg) rotateX(-5deg) scale(1.08);
+    }
+    85% {
+        transform: rotateY(1440deg) rotateX(0deg) scale(1.02);
+    }
+    100% {
+        transform: rotateY(1440deg) rotateX(0deg) scale(1);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== Buttons ========== */
+.btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* ========== Stats Section ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border-left: 4px solid #667eea;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* ========== History Section ========== */
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding: 15px 0;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f9f9f9;
+    border-left: 4px solid #667eea;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.history-item.coin {
+    border-left-color: #f5576c;
+}
+
+.history-item-text {
+    font-weight: 600;
+    color: #333;
+}
+
+.history-item-time {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========== Footer ========== */
+.footer {
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+    padding: 20px;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* ========== Scrollbar Styling ========== */
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .card h2 {
+        font-size: 1.5rem;
+    }
+
+    .dice-result,
+    .coin-result {
+        width: 100px;
+        height: 100px;
+        font-size: 3rem;
+    }
+
+    .btn {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .header p {
+        font-size: 1rem;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dice-result,
+    .coin-result {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+}
